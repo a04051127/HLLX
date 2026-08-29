@@ -76,8 +76,8 @@ inline void calc_flux_hlldec(double rhoL, double uL, double vL, double wL, doubl
   double cr2=gamma*pR/rhoR;  
   double cal2=Bn2/rhoL; // The square of the left Alfven speed
   double car2=Bn2/rhoR;
-  double cbl2=cl2+cal2+2.0*pmL/rhoL;
-  double cbr2=cr2+car2+2.0*pmR/rhoR;
+  double cbl2=cl2+2.0*pmL/rhoL;
+  double cbr2=cr2+2.0*pmR/rhoR;
   double cfl2=0.5*(cbl2+sqrt(fabs(cbl2*cbl2-4.0*cl2*cal2))); // The squre of the left fast wave speed
   double cfr2=0.5*(cbr2+sqrt(fabs(cbr2*cbr2-4.0*cr2*car2)));
   double cfl=sqrt(cfl2);
@@ -220,7 +220,7 @@ inline void calc_flux_hlldec(double rhoL, double uL, double vL, double wL, doubl
       const double vM = (vRM * sqRhoRM + vLM * sqRhoLM + (ByRM - ByLM) * signBnM) / sqRhoLMPlusRM;
       const double wM = (wRM * sqRhoRM + wLM * sqRhoLM + (BzRM - BzLM) * signBnM) / sqRhoLMPlusRM;
 
-      const double EeM = ((-SM * gamma_1 + absBnM/sqRhoRM) * EeRM + (SM * gamma_1 + absBnM/sqRhoLM) * EeLM) / (absBnM/sqRhoLM*rhoLM + absBnM/sqRhoRM*rhoRM); 
+      const double EeM = ((-SM * gamma_1 + absBnM/sqRhoRM) * EeRM + (SM * gamma_1 + absBnM/sqRhoLM) * EeLM) / (absBnM/sqRhoLM + absBnM/sqRhoRM); 
       
       if(SM >= 0.0){
         *fmn = *fmn + SLS * (uM * rhoLM - rhoULM);
@@ -229,7 +229,7 @@ inline void calc_flux_hlldec(double rhoL, double uL, double vL, double wL, doubl
         *fbt = *fbt + SLS * (       ByM -   ByLM);
         *fbu = *fbu + SLS * (       BzM -   BzLM);
         const double ELS = 0.5 * (rhoLM * (uM * uM + vM * vM + wM * wM) + BxM * BxM + ByM * ByM + BzM * BzM);
-        *fen = *fen + SLS * (       ELS -    ELM + EeM * rhoLM  - EeLM);
+        *fen = *fen + SLS * (       ELS -    ELM + EeM  - EeLM);
       }
       else{
         *fmn = *fmn + SRS * (uM * rhoRM - rhoURM);
@@ -238,7 +238,7 @@ inline void calc_flux_hlldec(double rhoL, double uL, double vL, double wL, doubl
         *fbt = *fbt + SRS * (       ByM -   ByRM);
         *fbu = *fbu + SRS * (       BzM -   BzRM);
         const double ERS = 0.5 * (rhoRM * (uM * uM + vM * vM + wM * wM) + BxM * BxM + ByM * ByM + BzM * BzM); 
-        *fen = *fen + SRS * (       ERS -    ERM + EeM * rhoRM - EeRM);
+        *fen = *fen + SRS * (       ERS -    ERM + EeM - EeRM);
       }
     }  
   }
